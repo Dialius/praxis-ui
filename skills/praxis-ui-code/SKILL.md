@@ -1,11 +1,11 @@
 ---
 name: praxis-ui-code
-description: Use when writing or refactoring frontend code across Laravel Blade+Alpine, Inertia+Vue 3, or React+Vite+TypeScript with Tailwind v4, cleaning UI comments, or fixing formatting/CSV/submit bugs
+description: Use when writing, refactoring, or migrating frontend code across Laravel Blade+Alpine, Inertia+Vue 3, React+Vite+TypeScript, Next.js, Nuxt, SvelteKit, Angular, or Vanilla with Tailwind, cleaning UI comments, or fixing formatting/CSV/submit bugs
 ---
 
 # praxis-ui-code
 
-Clean, modular frontend coding patterns across the three supported stacks, aligned with `stop-slop` honesty guards and `antislop-code` comment hygiene.
+Clean, modular frontend coding patterns across supported stacks and cross-framework rewrites (`Mode C`), aligned with `stop-slop` honesty guards and `antislop-code` comment hygiene.
 
 **REQUIRED SUB-SKILL:** Run `praxis-ui-gate` before final delivery (verify zero patch scripts `R-33`, clean comments, no silent failures).
 
@@ -17,6 +17,7 @@ Clean, modular frontend coding patterns across the three supported stacks, align
 
 ## Cross-Stack Core Rules
 
+0. **Auto-Detect & Adapt to Target Stack:** Inspect `package.json`, `composer.json`, `vite.config.*`, `tsconfig.json`, `next.config.*`, `nuxt.config.*`, `svelte.config.*`, `angular.json`, and CSS files before coding. Translate patterns idiomatically (`<Teleport>` in Vue/Nuxt, `createPortal` in React/Next, CDK Overlay in Angular, single `ui.js` in Blade/Vanilla). For **Mode C** cross-framework rewrites, lock source inventory and preserve API payload casing (`snake_case` if backend stays) before migrating.
 1. **One Source of Tokens:** Define colors, fonts, radii, and dark variants (`@custom-variant dark (&:where(.dark, .dark *));`) in CSS tokens, never scattered raw hexes.
 2. **Modular Boundaries (React/TS):** Separate `src/app/`, `src/shared/`, `src/modules/<fitur>/{pages,components,services,types}`, and `src/data/mock/*.json`. Pages must **never** import mock JSON directly; always go through `services/*.service.ts`. Enforce `import type` (`verbatimModuleSyntax: true`).
 3. **Centralized Progressive Enhancement (Blade/Alpine):** Put searchable dropdowns, file inputs, currency masking, confirm dialogs, and double-submit guards inside one `ui.js` (with `MutationObserver` for `x-if`/`x-for` cleanup), never copy-pasted across views. Add `[x-cloak] { display: none !important; }`.
@@ -30,6 +31,7 @@ Clean, modular frontend coding patterns across the three supported stacks, align
 
 ## Stack Guides & Example
 
+- Auto-detection, cross-framework matrix & Mode C rewrite protocol: [stack-adaptation-and-migration.md](./references/stack-adaptation-and-migration.md)
 - Laravel Blade + Alpine.js + `ui.js`: [stack-laravel-blade-alpine.md](./references/stack-laravel-blade-alpine.md)
 - Laravel + Inertia.js + Vue 3 + TypeScript: [stack-inertia-vue.md](./references/stack-inertia-vue.md)
 - React 19 + Vite + TypeScript + Tailwind v4: [stack-react-vite-ts.md](./references/stack-react-vite-ts.md)

@@ -11,7 +11,7 @@ Workflow architecture, multi-role navigation, state-machine integrity, and sensi
 
 ## When to Use
 
-- Choosing **Mode A (Logic-Locked Redesign)** vs **Mode B (Build / Full Flow + UI)**.
+- Choosing **Mode A (Logic-Locked Redesign)**, **Mode B (Build / Full Flow + UI)**, or **Mode C (Cross-Framework Rewrite)**.
 - Separating internal vs external user shells, RBAC menus, onboarding gates, or approval pipelines.
 - Restructuring long vertical pages with stacked forms into workspaces.
 - Protecting official print layouts (F4/A4 landscape) or verifying runtime click-through.
@@ -25,6 +25,7 @@ Workflow architecture, multi-role navigation, state-machine integrity, and sensi
 5. **Honest States & Zero Silent Fallback:** Provide contextual Empty states (first run vs filtered empty + `"Reset filter"` vs queue empty), flicker-free Loading (`190-240ms` debounce, `240-320ms` min spinner, or adaptive skeletons), and explicit Error states. **Never** swallow `401`/`500` API errors into silent mock fallback arrays.
 6. **Lock Print & Builder Surfaces:** Isolate F4 official print CSS (`215mm 330mm`, `Arial 9pt`, `.alat` `print:hidden`), A4 landscape timelines (`@page linimasa`), and WYSIWYG builder drag handles (`.no-drag`, `pointer-events-none` on inner widget content).
 7. **Honest Runtime Verification (`R-35`):** Never claim `PASS` without recorded click-through evidence. If user skips runtime clicks, mark `R-35` **not verified** and list the residual risk.
+8. **Mode C Rewrite Parity:** Before rewriting across frameworks, inventory 100% of source routes, roles, statuses, payload keys, print sheets, and native features (notifications, exports, search, controls). Cross-check parity before final delivery.
 
 ## References
 
