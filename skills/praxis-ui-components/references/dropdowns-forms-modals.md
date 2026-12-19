@@ -20,9 +20,11 @@
 - **Guard klik ganda POST:** Set flag `dataset.sedangKirim`, disable tombol submit di `setTimeout(..., 0)` (agar `name`/`value` tombol tetap ikut terkirim!), dan reset pada `pageshow` (BFCache).
 - **Footer form `.simpan-kaki`:** Taruh tombol simpan di footer kartu form, bukan `fixed bottom-0` atau `sticky bottom-0` viewport.
 
-## 3. Modal & Pengganti `window.confirm()`
-- **Backdrop tegas:** `bg-slate-900/45 backdrop-blur-sm` (jangan terlalu transparan). Kunci scroll body saat modal terbuka.
+## 3. Modal, Notifikasi, & Pengganti `window.confirm()`
+- **Backdrop blur penuh & kunci latar:** Gunakan `fixed inset-0 h-dvh` (bukan `h-screen` yang menyisakan strip tak ter-blur di bawah) dengan `bg-slate-900/45 backdrop-blur-sm`. Kunci scroll halaman latar (`overflow: hidden`) saat modal maupun modal pencarian global terbuka, dan pastikan dialog tetap terpusat meski halaman di-scroll mentok bawah.
+- **Maksimal 1 scroll di dalam 1 modal:** Hindari double/nested scroll (hanya satu wadah isi modal yang bergulir, header & footer tetap `shrink-0`).
 - **Bug CSS modal wajib dicegah:** Keyframe animasi modal **harus berakhir di `transform: none` tanpa `forwards`**, agar dropdown `position: fixed` di dalamnya tidak rusak *containing block*-nya.
+- **Warning / alert / toast kustom:** Seluruh notifikasi harus mengikuti tema light/dark, memakai animasi ringan/cepat (hindari animasi berat/laggy), dan bebas teks dev bocor seperti `"akun demo"`.
 - **Aksesibilitas modal:** `Escape` wajib menutup **semua** modal (tanpa kecuali!), focus trap `Tab`/`Shift+Tab`, kembalikan fokus ke pemicu asal, dan tanyakan `"Buang perubahan?"` bila form sudah kotor.
 - **Reset form modal React:** Gunakan mount-guard `if (!open) return null` + prop `key` (hindari `useEffect` reset yang rawan flicker).
 - **Konfirmasi destruktif:** Ganti 100% `window.confirm()` dengan dialog konfirmasi kustom (`role="alertdialog"`) yang memuat konteks aksi/nama item.

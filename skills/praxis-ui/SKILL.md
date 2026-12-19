@@ -32,6 +32,7 @@ Use sub-skill names only (for example: `REQUIRED SUB-SKILL: praxis-ui-visual`). 
 - **Auto-search** on menus (`>= 10` items / `>= 2` groups) and dropdowns (`>= 6` options, always opening downward).
 - **Breadcrumb** on level 2+ pages (`truncate` + `title` + `aria-current="page"`).
 - **Column Sort** on data tables (`aria-sort`, 3 states, `null`/`'-'` last, `localeCompare('id', { numeric: true })`, URL sync).
+- **Real redesign & review guide:** Deliver visible structural UX upgrades without copying references 1:1 or dropping native features (notifications, inbox, controls). End multi-page redesigns with a short before/after review checklist.
 - **Direction check (`R-37`):** Never force one brand palette onto a new project; ask for brand colors once or label `"draft without direction"` (`ENERGY 1 / RHYTHM 1 / MOTION 1`).
 
 ## References
