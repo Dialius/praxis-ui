@@ -7,7 +7,7 @@ Folder ini berisi 6 skill siap pakai dalam struktur **flat namespace** (kompatib
 ## Daftar 6 Skill (Dual-Invocation)
 
 1. **`praxis-ui/`** (Sekali mention adaptif): membaca konteks tugas, memilih Mode A / B / C / Audit After serta topologi **Single-Agent vs Multi-Agent**, lalu memuat hanya sub-skill yang relevan.
-2. **`praxis-ui-visual/`**: kalibrasi warna WCAG AA, tipografi offline, `tabular-nums`, hirarki radius, scrollbar `5px` aman Chromium, dan paritas mode gelap.
+2. **`praxis-ui-visual/`**: kalibrasi warna WCAG AA, tipografi offline, `tabular-nums`, hirarki radius, 2 preset permukaan resmi (**Solid Editorial** & **Frosted Glossy Glass**), scrollbar `5px` aman Chromium, dan paritas mode gelap.
 3. **`praxis-ui-components/`**: shell adaptif, sidebar ergonomis, breadcrumb, auto-search menu (`>= 10`) & dropdown buka ke bawah (`>= 6`), KPI `.pita-metrik`, tabel padat, fitur Sort standar, form/modal/konfirmasi, dan micro-details.
 4. **`praxis-ui-flow/`**: Mode A Logic-Locked, paritas Mode C rewrite, proteksi cetak F4/A4 landscape, adaptive multi-role shell, progressive feature gating, state machine `draft -> submitted -> verified -> published`, anti silent fallback, dan protokol click-through `R-35`.
 5. **`praxis-ui-code/`**: pola kode bersih & adaptasi lintas framework (Blade+Alpine, Inertia+Vue 3, React+Vite+TS, Next.js, Nuxt, SvelteKit, Angular, Vanilla), protokol migrasi **Mode C**, safe POST submit, tanggal lokal, CSV BOM + formula-injection guard, `stop-slop`, dan `antislop-code`.

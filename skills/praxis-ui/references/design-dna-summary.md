@@ -15,5 +15,6 @@ Prinsip lintas proyek yang diambil dari audit kode, dokumentasi revisi, screensh
 - Biru Eksekutif + Emas: `#185EA5` / `#0B3E74` / `#EFA02A` / `#EEF2F7`
 - Royal Blue Pelayanan Publik: `#1D4ED8` / `#0B4F9C` / `#EAB308` / `#F8FAFC`
 - Dark Mode Charcoal Dimmed: `#14171A` / `#1B1F24` / `#E6EDF3` / `#A5AFBC`
+- Preset Permukaan: **Solid Editorial** (default form/tabel padat) vs **Frosted Glossy Glass** (kaca buram berkilau halus, opasitas `0.76-0.90`, specular `inset 0 1px 0`, WCAG AA)
 
 *Maintained by VinTheGreat | Dialius (https://github.com/Dialius/)*

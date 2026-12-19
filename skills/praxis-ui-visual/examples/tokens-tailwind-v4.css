@@ -118,3 +118,68 @@ input:-webkit-autofill:focus {
     transform: none;
   }
 }
+
+/* Optional Preset: Frosted Glossy Glass (add .glass-scope on shell root) */
+:root {
+  --glass-canvas: #eef2f7;
+  --glass-card: rgb(255 255 255 / 0.82);
+  --glass-inner: rgb(241 245 249 / 0.78);
+  --glass-sidebar: rgb(255 255 255 / 0.78);
+  --glass-popover: rgb(255 255 255 / 0.90);
+  --glass-border: rgb(255 255 255 / 0.82);
+  --glass-input-bg: rgb(255 255 255 / 0.72);
+  --glass-input-border: rgb(15 23 42 / 0.16);
+  --glass-text: #111827;
+  --glass-muted: #5b6472;
+  --glass-specular: inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --glass-shadow: 0 10px 30px -14px rgb(15 23 42 / 0.1), 0 2px 6px -2px rgb(15 23 42 / 0.05), var(--glass-specular);
+  --glass-accent-base: #185ea5;
+}
+
+.dark {
+  --glass-canvas: #0b0e14;
+  --glass-card: rgb(24 28 38 / 0.76);
+  --glass-inner: rgb(33 38 52 / 0.72);
+  --glass-sidebar: rgb(20 24 34 / 0.80);
+  --glass-popover: rgb(22 26 36 / 0.90);
+  --glass-border: rgb(255 255 255 / 0.11);
+  --glass-input-bg: rgb(255 255 255 / 0.05);
+  --glass-input-border: rgb(255 255 255 / 0.12);
+  --glass-text: #f4f4f5;
+  --glass-muted: #9ca3af;
+  --glass-specular: inset 0 1px 0 rgb(255 255 255 / 0.07);
+  --glass-shadow: 0 14px 32px -16px rgb(0 0 0 / 0.65), var(--glass-specular);
+  --glass-accent-base: #559ce7;
+}
+
+.glass-scope {
+  background-color: var(--glass-canvas);
+  background-image:
+    radial-gradient(760px 440px at 8% -4%, color-mix(in srgb, var(--glass-accent-base) 12%, transparent) 0%, transparent 68%),
+    radial-gradient(620px 400px at 94% 6%, rgb(56 189 248 / 0.1) 0%, transparent 70%),
+    radial-gradient(680px 420px at 52% 100%, rgb(239 160 42 / 0.06) 0%, transparent 72%);
+  color: var(--glass-text);
+}
+
+.glass-surface {
+  background-color: var(--glass-card);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.glass-popover {
+  background-color: var(--glass-popover);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.glass-accent-sheen {
+  background-image:
+    radial-gradient(85% 75% at 12% 10%, rgb(255 255 255 / 0.18) 0%, transparent 55%),
+    linear-gradient(135deg, var(--glass-accent-base) 0%, oklch(from var(--glass-accent-base) clamp(0.18, calc(l - 0.05), 1) c h) 100%);
+  box-shadow: 0 18px 38px -12px color-mix(in srgb, var(--glass-accent-base) 25%, transparent);
+}

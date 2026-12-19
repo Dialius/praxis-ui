@@ -34,7 +34,7 @@ Semua item wajib `PASS` (jawaban "tidak ada pelanggaran"):
 - **R-07 (Background):** Tidak ada grid/blueprint/dot pattern dekoratif tanpa identitas.
 - **R-08 (Button Arrows):** Panah (`->`) bukan hiasan default di setiap tombol.
 - **R-09 (Badges):** Tidak ada pill `"AI Powered"`, `"Beta"`, `"New"` atau eyebrow badge di atas H1 yang mengulang judul.
-- **R-10 (Glassmorphism):** Maksimal 1 sampai 2 elemen aksen kecuali gaya publik yang disetujui tertulis.
+- **R-10 (Glassmorphism):** Maksimal 1-2 elemen blur untuk mode Solid Editorial, atau preset Frosted Glossy Glass terkalibrasi (opasitas `0.76-0.90`, specular `inset 0 1px 0`, kontras `>= 4.5:1`) dengan alasan tertulis 1 baris. Tolak glass AI murahan (`alpha < 0.65`, neon glow, orb 3D).
 - **R-12 (Shadow):** Shadow hanya penanda elevasi fungsional.
 - **R-13 (Glow):** Glow maksimal 1 sampai 2 elemen fokus, tanpa pulse abadi.
 - **R-14 (Feature Cards):** Hindari kartu seragam kembar bila hierarki konten berbeda.

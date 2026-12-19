@@ -57,7 +57,7 @@ cp -r praxis-ui/skills/praxis-ui* ~/.agents/skills/
 | Skill | Cakupan Utama |
 |---|---|
 | **`praxis-ui`** | Router adaptif sekali mention (Mode A / B / C / Audit After) dengan progressive disclosure serta protokol **Single-Agent vs Multi-Agent**. |
-| **`praxis-ui-visual`** | Kalibrasi warna WCAG AA, font offline (`@fontsource*`), `tabular-nums`, hirarki radius, scrollbar `5px` aman Chromium, dan paritas dark mode (termasuk login, chart, dan peta). |
+| **`praxis-ui-visual`** | Kalibrasi warna WCAG AA, font offline (`@fontsource*`), `tabular-nums`, hirarki radius, 2 preset permukaan resmi (**Solid Editorial** & **Frosted Glossy Glass**), scrollbar `5px` aman Chromium, dan paritas dark mode (termasuk login, chart, dan peta). |
 | **`praxis-ui-components`** | Shell adaptif, sidebar ergonomis, **breadcrumb** level 2+, **auto-search menu** (`>= 10` item / `>= 2` grup) & **dropdown buka ke bawah** (`>= 6` opsi), KPI `.pita-metrik`, tabel editorial, **fitur sort standar**, form/modal/konfirmasi, dan micro-details. |
 | **`praxis-ui-flow`** | Mode A Logic-Locked, paritas Mode C rewrite, proteksi cetak resmi F4 / A4 landscape, adaptive multi-role shell, progressive feature gating, state machine `draft -> submitted -> verified -> published`, anti silent fallback, dan protokol click-through `R-35`. |
 | **`praxis-ui-code`** | Pola kode bersih & adaptasi lintas framework (**Blade+Alpine, Inertia+Vue 3, React+Vite+TS, Next.js, Nuxt, SvelteKit, Angular, Vanilla**), protokol migrasi **Mode C**, safe POST submit, tanggal lokal, CSV BOM + formula-injection guard, `stop-slop`, dan `antislop-code`. |
