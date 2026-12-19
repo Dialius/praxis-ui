@@ -29,7 +29,7 @@ Ask (or confirm from prompt) before editing in `Mode After`:
 3. **Real data or honest placeholder** (`R-17`, `R-18`, `R-36`, `R-38`): no invented KPIs, deltas (`+14%`), fake users, or unverifiable claims. Label mock/prototype values explicitly where the user sees them.
 4. **No external CSS/source patch scripts** (`R-33`): string-replace helpers (e.g. `patch_dark.py`) are an automatic **Hard Gate FAIL**. Build styles directly in source tokens/classes.
 5. **Direction required** (`R-37`): never invent a brand palette silently without `DESIGN.md` or user direction. If user cannot be asked, label output `"draft without direction"` with dials `ENERGY 1 / RHYTHM 1 / MOTION 1`.
-6. **Touch & keyboard resilience** (`R-03`, `R-32`): tap targets >= `44x44px` on mobile, zero horizontal overflow, visible focus ring, `Escape` closes modals, no dead controls (`R-24`, `R-26`), 3 data states (`R-27`), and recorded click-through (`R-35`).
+6. **Touch, modal & encoding resilience** (`R-03`, `R-32`): tap targets >= `44x44px` on mobile, zero horizontal overflow, visible focus ring, 1 scroll area per modal with full `fixed inset-0 h-dvh` backdrop blur and locked body scroll, `Escape` closes modals, zero mojibake encoding errors, zero leaked dev text (`"akun demo"`), no dead controls (`R-24`, `R-26`), 3 data states (`R-27`), and recorded click-through (`R-35`).
 
 ## References (Load Only What Applies)
 

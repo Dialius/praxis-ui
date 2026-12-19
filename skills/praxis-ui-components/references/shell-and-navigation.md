@@ -9,8 +9,9 @@
 - **Zero-FOUC collapse state:** Baca `localStorage` (`sidebar_state` / `menuRingkas`) dengan script inline kecil di `<head>` sebelum render pertama.
 - **Shortcut toggle:** Dukung `Ctrl+\` (atau `Ctrl+B`) + tombol ikon tunggal ber-`aria-label` di kiri topbar.
 - **Persistensi grup & scroll:** Simpan state grup collapsible di `localStorage` (`sidebar-group:<key>`), **kunci grup tetap terbuka** bila memiliki item aktif (`hasActiveItem`), simpan posisi scroll di `sessionStorage`, dan gulir ke item aktif **setelah `document.fonts.ready`**.
-- **Animasi lipat grup:** CSS Grid `grid-template-rows: 1fr -> 0fr` + `opacity` (`220ms`), bukan `display: none` mendadak.
+- **Animasi lipat grup:** CSS Grid `grid-template-rows: 1fr -> 0fr` + `opacity` (`220ms`), bukan `display: none` mendadak. Beri indentasi submenu ke kanan dengan garis vertikal tipis di kiri (`ml-3.5 border-l border-white/15 pl-2.5`) agar hierarki grup dan anak langsung terbaca.
 - **Hover tanpa geser teks:** Padukan bar aksen kiri (`scaleY(0->1)`) dengan kompensasi padding kiri-kanan seimbang (`pl:14px pr:6px`).
+- **Audit sidebar terbuka & terlipat:** Pastikan tidak ada item terpotong, scrollbar rapi/tersembunyi, dan ikon informatif (mis. inbox, notifikasi, aksi) tetap dipertahankan. Anti-slop bukan berarti menghapus semua ikon hingga steril.
 - **Alignment nomor & ikon:** Gunakan lebar tetap (`.navno` untuk kode `01-12` dan `.navno-kosong` berikon `size-3.5` agar seluruh teks segaris).
 - **Antrean badge nyata:** Tampilkan pil angka hanya pada menu dengan antrean tindakan aktif (berubah jadi titik kecil saat collapsed).
 - **Mobile drawer (`< 1024px`):** Overlay drawer `w-64`/`w-[17rem] max-w-[85vw]` dengan backdrop blur tipis, **wajib auto-close** saat pindah halaman **dan** saat viewport di-resize kembali ke desktop (`>= 1024px`).
@@ -34,8 +35,8 @@
 - Pada mobile (`390px`), bila input lebar disembunyikan di topbar, sediakan kotak cari di atas mobile drawer atau tombol ikon kaca pembesar `44x44px`.
 
 ## 6. Halaman Login Bersih
-- **Layout:** Split-screen `~46%/54%` (desktop) yang tumpuk rapi di mobile. Sisi kiri showcase warna brand + ornamen lokal **statis atau GPU-only sangat halus**; sisi kanan form bersih langsung di atas kanvas.
+- **Layout:** Split-screen `~46%/54%` (desktop) yang tumpuk rapi di mobile tanpa scrollbar ekstra. Sisi kiri showcase warna brand dengan ornamen lokal **statis atau GPU-only sangat halus** yang menyesuaikan di tablet/mobile; sisi kanan form bersih langsung di atas kanvas.
 - **Yang dibuang:** Bola 3D glossy, kubah berlebihan, grid kotak dekoratif, halo berkedip di belakang logo, dan animasi Lottie loop.
-- **Form standar:** `min-h-11` input, `autocomplete="username"` / `"current-password"`, tombol mata lihat/sembunyi password (`tabindex="-1"` atau restore focus), opsi `"Ingat saya"` bila didukung backend, link kembali ke web publik, dan **wajib ikut mode gelap** bila app menyediakan dark mode.
+- **Form standar:** `min-h-11` input, `autocomplete="username"` / `"current-password"`, tombol lihat/sembunyi password wajib memakai **ikon mata** (bukan teks `"LIHAT"`, `tabindex="-1"` atau restore focus), opsi `"Ingat saya"` bila didukung backend, link kembali ke web publik, dan **wajib ikut mode gelap** bila app menyediakan dark mode.
 
 *Maintained by VinTheGreat | Dialius (https://github.com/Dialius/)*

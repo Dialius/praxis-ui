@@ -5,7 +5,8 @@
 - Hindari `<link>` Google Fonts CDN untuk aplikasi instansi/intranet atau CSP ketat.
 - Khusus cetak resmi (seperti F4), gunakan font sistem aman (`Arial, Helvetica, sans-serif`, `9pt`).
 - Aktifkan `font-variant-numeric: tabular-nums` secara global pada `body` atau minimal pada seluruh tabel, nominal, persentase, KPI, badge angka, kode bernomor (`01-12`), tanggal, dan paginasi.
-- Beri warna pada kata kunci wordmark secara kontekstual (contoh: gelap di latar terang, emas terang di sidebar gelap).
+- Beri warna pada kata kunci wordmark secara kontekstual (contoh: gelap di latar terang, emas terang di sidebar gelap) dan pastikan **shade warna brand pada wordmark identik** di halaman login, kepala sidebar, dan footer admin.
+- Untuk aplikasi intranet/offline, verifikasi bahwa seluruh font, ikon, dan aset ekspor berasal dari **bundle lokal NPM/Vite**, bukan CDN eksternal.
 
 ## 2. Hirarki Radius, Border, & Elevasi
 
@@ -31,13 +32,16 @@ Untuk dashboard publik berkonsep kartu besar terpisah (bila diminta eksplisit), 
 - **Selection & `caret-color`:** ikat warna `::selection` dan `caret-color` ke token primer/aksen.
 - **Cursor eksplisit:** `cursor: pointer` untuk button, `[role='button']`, `summary`, `select`, checkbox, radio, range non-disabled.
 - **`prefers-reduced-motion: reduce`:** matikan keyframe, shimmer, transisi padding, smooth scroll, dan transform `:active`/hover lift.
+- **Animasi ringan (anti-lag):** gunakan properti GPU-only (`transform`, `opacity`) dengan durasi singkat (`120-220ms`) pada modal, toast, alert, dan lipat sidebar; hindari animasi blur/shadow berat yang membuat interaksi terasa lambat.
 - **WCAG otomatis pada aksen dinamis:** jika user bisa mengganti warna aksen/tone, hitung relative luminance untuk memilih teks putih vs `#111113`, dan geser hue seri pembanding grafik minimal `40deg` (`ensureDistinctHue`) agar dua seri tidak bertabrakan.
 
-## 5. Empat Bug Mode Gelap Nyata yang Wajib Dicegah
+## 5. Enam Bug Mode Gelap Nyata yang Wajib Dicegah
 
 1. **Halaman login tertinggal terang:** pastikan seluruh permukaan form, panel showcase, dan input login ikut token `.dark`.
 2. **Tombol paginasi disabled terlihat aktif:** turunkan opacity (`opacity-45`), ubah warna teks ke muted, dan beri `cursor-not-allowed`.
 3. **Chart/peta tidak reaktif saat toggle tema:** gunakan `MutationObserver` pada `.dark` (atau reactive theme hook) untuk membaca ulang token warna ke canvas ECharts dan **watch** perubahan tema di widget peta Choropleth (jangan baca hanya sekali saat `onReady`!).
 4. **Popup peta meng-hardcode teks gelap:** ganti `color:#171717` inline dengan variabel CSS agar selaras dengan background popup mode gelap.
+5. **Tombol aksi & modal pencarian menghilang/menyatu:** periksa kontras tombol `+ Tambah`, `Linimasa`, tautan aksi, dan modal global search (`Ctrl+K`) di mode gelap.
+6. **Dropdown berwarna mencolok di dark mode:** jangan memakai latar hijau/primer terang menyala pada panel dropdown mode gelap; gunakan permukaan gelap tenang + teks terang berkontras tinggi.
 
 *Maintained by VinTheGreat | Dialius (https://github.com/Dialius/)*

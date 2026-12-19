@@ -5,6 +5,7 @@
 2. **Master-Detail Split & Modal On-Demand:** Tugas kreasi jarang dipakai (`+ Buat versi`, `+ Tambah tahapan`, `+ Skenario`) dipindah ke modal bersih; entitas majemuk memakai split panel daftar-detail.
 3. **Laci Lipat Kontekstual (`.impor-lipat`):** Bungkus panel impor/alat bantu dalam `<details>` yang **tertutup default** saat data sudah ada, dan **otomatis terbuka (`open`)** saat data kosong.
 4. **Filter 2 Tingkat & Aksi Berjarak:** Filter primer tampil langsung; filter lanjutan & aksi massal berisiko (`Kosongkan`, `Isi dari baseline`) masuk ke panel lipat atau menu sekunder.
+5. **Feature Preservation:** Saat menyelaraskan tampilan dengan referensi, **dilarang menghilangkan fitur bawaan aplikasi** (notifikasi, inbox, linimasa, filter, dan kontrol asli) serta jangan meniru referensi mentah 1:1.
 
 ## 2. Adaptive Multi-Role Shell & RBAC
 - **Peran internal padat menu (Admin / Verifikator / Operator):** Persistent sidebar diurutkan mengikuti **urutan alur kerja dokumen** (bukan alfabet). Beri badge antrean angka **hanya** pada menu dengan tindakan tertunda nyata.
@@ -27,7 +28,7 @@
   1. Pertama kali kosong: jelaskan cara mengisi + CTA (`"Impor data"` / `"+ Tambah"`).
   2. Hasil cari/filter nihil: jelaskan filter tidak cocok + CTA `"Reset filter"`.
   3. Antrean tugas kosong: konfirmasi tidak ada item menunggu tindakan.
-- **Loading anti-kedip:** Debounce indikator `190-240ms`, durasi tampil minimum `240-320ms` agar tidak berkedip pada operasi cepat. Untuk perpindahan halaman berat, gunakan skeleton adaptif sesuai bentuk halaman + bilah progres tipis `2.5px` + auto-timeout (`12000ms`), batal via `Escape`, dan pulih di `pageshow`.
+- **Loading anti-kedip & skeleton sesuai halaman:** Debounce indikator `190-240ms`, durasi tampil minimum `240-320ms` agar tidak berkedip pada operasi cepat. Untuk perpindahan halaman berat, gunakan **skeleton berbentuk sesuai layout halaman** (beranda, tabel, linimasa, matriks, workspace), bukan satu kotak generik yang sama, plus bilah progres tipis `2.5px`, auto-timeout (`12000ms`), batal via `Escape`, dan pulih di `pageshow`.
 - **Error jujur (anti silent failure):** Jika API mengembalikan `401`, redirect ke login atau tampilkan banner sesi berakhir. Jika `403`/`500`/network error, tampilkan pesan spesifik + tombol `Muat ulang`. **Dilarang** jatuh diam-diam ke data mock fallback. Sediakan halaman error khusus (`403`, `404`, `419`, `500`) dan `ErrorBoundary` untuk SPA.
 
 *Maintained by VinTheGreat | Dialius (https://github.com/Dialius/)*

@@ -8,7 +8,7 @@ Prinsip lintas proyek yang diambil dari audit kode, dokumentasi revisi, screensh
 - **Hirarki radius & permukaan tenang:** Modal `16px` > kartu/dropdown `12px` > tombol/select `8px` > input `6px` > checkbox `5px`; pill hanya badge/aksi bulat. Hairline `1px`, shadow ringan, scrollbar wadah `5px` aman Chromium (`@supports not`).
 - **Navigasi jelas:** Adaptive shell (sidebar untuk internal padat, topbar ringan untuk eksternal `<= 5` item), breadcrumb level 2+, auto-search menu (`>= 10` item / `>= 2` grup).
 - **Tabel & form ergonomis:** KPI `.pita-metrik` tanpa kotak ikon pastel berulang, header editorial tanpa garis vertikal, fitur Sort standar (`aria-sort`, null-last, `localeCompare('id')`), dropdown selalu buka ke bawah + search `>= 6` opsi + auto-focus `(pointer: fine)`, modal `transform: none` tanpa `forwards` + `Escape`, `.simpan-kaki` (tanpa sticky save bar viewport), dialog konfirmasi pengganti `window.confirm()`.
-- **Kejujuran & proteksi:** Mode A mengunci backend/cetak F4; state machine + alasan penolakan wajib; nol silent API fallback; nol em dash (`U+2014`); nol buzzword/data fiktif.
+- **Kejujuran & proteksi:** Mode A mengunci backend/cetak F4; pertahankan 100% fitur bawaan (notifikasi, inbox, kontrol) tanpa meniru referensi 1:1; berikan ringkasan review before/after pada redesign banyak halaman; state machine + alasan penolakan wajib; nol silent API fallback; nol em dash (`U+2014`); nol mojibake encoding; nol teks dev (`"akun demo"`).
 
 ## 2. Resep Brand (Opt-In, Minta Konfirmasi User)
 - Hijau Instansi Editorial: `#007A34` / `#0B3D24` / `#FBBF24` / `#F4F7F5`

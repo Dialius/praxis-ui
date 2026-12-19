@@ -18,8 +18,8 @@ Semua item wajib `PASS` (jawaban "tidak ada pelanggaran"):
 - **R-28 (FAQ):** Tidak ada FAQ template generik.
 - **R-32 (Keyboard):** Tab/Shift+Tab logis, Enter/Space aktif, Escape tutup modal, fokus terlihat jelas (dilarang `outline: none` tanpa pengganti >= `3:1`).
 - **R-33 (No Patch Scripts):** Tidak ada script eksternal (Python/JS) yang mengubah CSS/source dengan `str.replace`.
-- **R-34 (All Themes Work):** Jika ada toggle Light/Dark, kedua mode teruji (termasuk login, paginasi disabled, chart, peta).
-- **R-35 (Verify Before Deliver):** Build/run bersih tanpa error console, disertai catatan click-through per elemen interaktif.
+- **R-34 (All Themes Work):** Jika ada toggle Light/Dark, kedua mode teruji (login, paginasi disabled, chart, peta, tombol aksi `+ Tambah`/`Linimasa`/`Ctrl+K`, serta dropdown tanpa warna mencolok).
+- **R-35 (Verify Before Deliver):** Build/run bersih tanpa error console, **nol mojibake encoding**, **nol teks dev bocor (`"akun demo"`)**, modal 1 scroll + blur `h-dvh` + kunci scroll latar, disertai catatan click-through per elemen & ringkasan review before/after untuk redesign banyak halaman.
 - **R-36 (No Fabricated Claims):** Tidak ada klaim keamanan/performa/kepatuhan tanpa bukti.
 - **R-37 (Design Direction Required):** Ada `DESIGN.md`/arahan user; jika tidak ada, wajib berlabel `"draft without direction"` dengan dial `ENERGY 1 / RHYTHM 1 / MOTION 1`.
 - **R-38 (Real Content or Honest Placeholder):** Tidak ada konten fiktif yang disamarkan seolah data produksi.

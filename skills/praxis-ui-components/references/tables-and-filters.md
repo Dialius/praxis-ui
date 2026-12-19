@@ -19,8 +19,14 @@
 - **Inline progress bar:** Track `h-2 rounded-full`, label persen kanan lebar tetap `w-12 text-right tabular-nums`, clamp `Math.min(100, val)`.
 - **Baris klik (`tr[data-href]`):** Jadikan judul utama tetap `<a href="...">` untuk aksesibilitas. Handler klik baris mendukung Ctrl/Cmd+klik (tab baru), mengabaikan elemen interaktif (`a, button, input, select, textarea, label`), dan **mengabaikan jika user sedang menyeleksi teks** (`window.getSelection().toString().trim()`).
 - **Sorot baris tersimpan:** Flash `#FEF3C7 -> transparent` (`2.5s`) pada baris yang baru diperbarui.
+- **Kebersihan sel & tombol baris:** Hindari ikon centang dekoratif berulang di dalam sel tabel dan hindari tombol teks berulang (seperti `"Buka"`) pada setiap baris padat; gunakan tombol ikon aksi bulat ringkas dengan `aria-label` dan tooltip.
+- **Audit kelurusan & tombol CRUD:** Periksa keselarasan ukuran, warna, dan ikon seluruh tombol CRUD lintas halaman serta kelurusan alignment antar kolom, label, dan input.
 
-## 3. Spesifikasi Standar Fitur Sort
+## 3. Linimasa / Gantt Polish
+- Gunakan **custom themed hover tooltip** untuk menampilkan teks lengkap batang linimasa atau teks terpotong (hindari tooltip kuning bawaan OS).
+- Tampilkan **inti tugas saja** di dalam batang linimasa (jangan mengulang rentang tanggal yang sudah tertera di sumbu waktu).
+
+## 4. Spesifikasi Standar Fitur Sort
 1. Markup: `<th scope="col" aria-sort="none|ascending|descending"><button type="button">Label <Icon/></button></th>`.
 2. Tiga state ikon jelas: netral (redup, menguat saat hover), ascending (panah atas warna primer), descending (panah bawah warna primer).
 3. **Aturan null-last:** Nilai `null`, `undefined`, `NaN`, atau `'-'` selalu diletakkan di **akhir** untuk arah `asc` maupun `desc`.
