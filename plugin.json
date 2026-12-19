@@ -1,0 +1,20 @@
+{
+  "name": "praxis-ui",
+  "displayName": "Praxis UI",
+  "version": "1.0.0",
+  "description": "Dual-invocation UI/UX, workflow, frontend code, and anti-slop skill suite for building and redesigning clean, accessible web applications.",
+  "author": {
+    "name": "VinTheGreat | Dialius",
+    "url": "https://github.com/Dialius/"
+  },
+  "homepage": "https://github.com/Dialius/praxis-ui",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dialius/praxis-ui.git"
+  },
+  "suggestedPrompts": [
+    "Redesign this dense data table page using praxis-ui without changing backend logic",
+    "Audit this dashboard for WCAG AA contrast and AI slop with praxis-ui-gate",
+    "Build a new multi-role approval module using praxis-ui"
+  ]
+}

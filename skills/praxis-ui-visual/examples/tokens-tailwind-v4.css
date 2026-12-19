@@ -1,0 +1,120 @@
+/* Drop-in Tailwind v4 tokens template (praxis-ui-visual) */
+/* Replace brand hexes only after verifying pairs with scripts/contrast-check.py */
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-judul: "Plus Jakarta Sans Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  --color-brand: #007a34;
+  --color-brand-hover: #00632a;
+  --color-brand-accent: #00923f;
+  --color-brand-deep: #0b3d24;
+  --color-brand-gold: #fbbf24;
+  --color-danger-solid: #b91c1c;
+}
+
+:root {
+  --canvas: #f4f7f5;
+  --surface: #ffffff;
+  --surface-subtle: #f8faf9;
+  --border-hairline: #e2e8e4;
+  --border-input: #cbd5e1;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --row-highlight: #ecfdf5;
+  --row-highlight-text: #064e3b;
+  --sb-thumb: rgb(100 116 139 / 0.28);
+  --sb-thumb-hover: rgb(0 122 52 / 0.55);
+  --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dark {
+  --canvas: #14171a;
+  --surface: #1b1f24;
+  --surface-subtle: #22272e;
+  --border-hairline: #2d333b;
+  --border-input: #3b444f;
+  --text-main: #e6edf3;
+  --text-muted: #a5afbc;
+  --row-highlight: #172b21;
+  --row-highlight-text: #7ee2b0;
+  --sb-thumb: rgb(255 255 255 / 0.16);
+  --sb-thumb-hover: rgb(78 196 131 / 0.55);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in oklch, var(--color-brand) 22%, transparent);
+}
+
+input, textarea {
+  caret-color: var(--color-brand-accent);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-main);
+  box-shadow: 0 0 0 1000px var(--surface) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Slim 5px scrollbar without OS arrows; guard Firefox fallback for Chromium 121+ */
+.scroll-slim::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.scroll-slim::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-slim::-webkit-scrollbar-button {
+  display: none;
+}
+.scroll-slim::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb);
+  border-radius: 9999px;
+}
+.scroll-slim::-webkit-scrollbar-thumb:hover {
+  background: var(--sb-thumb-hover);
+}
+@supports not selector(::-webkit-scrollbar) {
+  .scroll-slim {
+    scrollbar-width: thin;
+    scrollbar-color: var(--sb-thumb) transparent;
+  }
+}
+
+/* Tactile press feedback and coarse-pointer 44px touch targets */
+.btn-press {
+  transition: transform 90ms var(--ease-ui), background-color 140ms var(--ease-ui);
+}
+.btn-press:active {
+  transform: scale(0.98);
+}
+
+@media (pointer: coarse) {
+  .tap-safe {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn-press:active {
+    transform: none;
+  }
+}

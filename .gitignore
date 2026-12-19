@@ -1,0 +1,21 @@
+# Dokumen internal riset & workspace (tetap lokal, tidak dipublikasikan ke GitHub)
+prd/
+research/
+docs/
+
+# Rahasia dan kredensial uji lokal
+research/credentials.local.md
+.env
+.env.*
+*.secret*
+
+# Artefak riset sementara
+research/screenshots/tmp/
+
+# Log, cache, dan file sistem
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/
+*.pyc

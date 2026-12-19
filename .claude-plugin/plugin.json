@@ -1,0 +1,13 @@
+{
+  "name": "praxis-ui",
+  "version": "1.0.0",
+  "description": "Dual-invocation UI/UX, workflow, frontend code, and anti-slop skill suite for building and redesigning clean, accessible web applications.",
+  "author": {
+    "name": "VinTheGreat | Dialius",
+    "url": "https://github.com/Dialius/"
+  },
+  "homepage": "https://github.com/Dialius/praxis-ui",
+  "repository": "https://github.com/Dialius/praxis-ui",
+  "license": "MIT",
+  "skills": "./skills"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "praxis-ui",
+  "owner": {
+    "name": "VinTheGreat | Dialius",
+    "url": "https://github.com/Dialius/"
+  },
+  "plugins": [
+    {
+      "name": "praxis-ui",
+      "source": "./",
+      "description": "Dual-invocation UI/UX, workflow, frontend code, and anti-slop skill suite for building and redesigning clean, accessible web applications."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+---
+name: praxis-ui
+description: Use when building, redesigning, reviewing, or auditing web app UI, UX, workflows, tables, filters, dark mode, or frontend code to route automatically to the right Praxis UI sub-skills
+---
+
+# praxis-ui
+
+Single-mention adaptive router for the **Praxis UI** modular skill suite. Call `praxis-ui` once and load **only** the sub-skills needed for the active task, or mention any specialist sub-skill directly (`praxis-ui-visual`, `praxis-ui-components`, `praxis-ui-flow`, `praxis-ui-code`, `praxis-ui-gate`).
+
+## Step 1: Classify Mode
+
+1. **Mode A (Redesign, Logic-Locked):** Visual, color, layout, table, or form redesign on an existing app. Lock backend, routes, helper math, form `name`/`action`, and official print layouts.
+2. **Mode B (Build / Full Flow + UI):** New module/app or explicit workflow, RBAC, navigation, or state-machine changes.
+3. **Mode After (Audit Only):** Numbered findings report (`HIGH` / `MEDIUM` / `LOW`) with no edits until user approves items.
+
+## Step 2: Load Only Needed Sub-Skills (Progressive Disclosure)
+
+| Task Type | Load Required Sub-Skills |
+|---|---|
+| Colors, tokens, typography, dark mode (Mode A) | `praxis-ui-visual`, `praxis-ui-code`, `praxis-ui-gate` |
+| Dense page, tables, sort, dropdowns, modals (Mode A) | `praxis-ui-visual`, `praxis-ui-components`, `praxis-ui-code`, `praxis-ui-gate` |
+| New module/app with multi-role workflow (Mode B) | `praxis-ui-visual`, `praxis-ui-components`, `praxis-ui-flow`, `praxis-ui-code`, `praxis-ui-gate` |
+| Audit existing UI (Mode After) | `praxis-ui-visual`, `praxis-ui-components`, `praxis-ui-flow`, `praxis-ui-gate` |
+| Review/fix flows, roles, states, print locks | `praxis-ui-flow`, `praxis-ui-gate` |
+| Clean UI code comments or refactor helpers | `praxis-ui-code` (optional `praxis-ui-gate` for comment check) |
+| Copywriting / CTA / empty-state microcopy | `praxis-ui-gate` (optional `praxis-ui-flow`) |
+
+Use sub-skill names only (for example: `REQUIRED SUB-SKILL: praxis-ui-visual`). Do not force-load unused sub-skills.
+
+## Step 3: Always Honor Locked User Rules
+
+- **Auto-search** on menus (`>= 10` items / `>= 2` groups) and dropdowns (`>= 6` options, always opening downward).
+- **Breadcrumb** on level 2+ pages (`truncate` + `title` + `aria-current="page"`).
+- **Column Sort** on data tables (`aria-sort`, 3 states, `null`/`'-'` last, `localeCompare('id', { numeric: true })`, URL sync).
+- **Direction check (`R-37`):** Never force one brand palette onto a new project; ask for brand colors once or label `"draft without direction"` (`ENERGY 1 / RHYTHM 1 / MOTION 1`).
+
+## References
+
+- Distilled universal DNA vs opt-in brand recipes: [design-dna-summary.md](./references/design-dna-summary.md)
+- Locked user requirements & micro-detail checklist: [user-mentions.md](./references/user-mentions.md)
+
+## Red Flags
+
+- Loading all 5 sub-skills for a single-file comment cleanup (wastes context).
+- Skipping `praxis-ui-gate` before delivering UI changes.
+- Editing backend/helper logic during a Mode A redesign.
+- Using em dash (`U+2014`) in UI text, code comments, or reports.
+
+---
+
+*Maintained by VinTheGreat | Dialius (https://github.com/Dialius/)*
