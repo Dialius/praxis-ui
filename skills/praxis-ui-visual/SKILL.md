@@ -22,7 +22,9 @@ Visual system standards calibrated from real civic and data-dense web apps. Focu
 3. **Always run `contrast-check.py`:** Never report approximate `~` ratios from memory.
 4. **Offline typography & `tabular-nums`:** Load fonts locally via `@fontsource*` (no external CDN for intranet/CSP apps). Apply `font-variant-numeric: tabular-nums` to tables, currency, percentages, KPI values, numbered codes, dates, and pagination.
 5. **Measured radius hierarchy:** Modal `16px` > card/ribbon/dropdown/alert `12px` > button/select/navlink `8px` > text input `6px` > checkbox `5px`. Reserve `rounded-full` strictly for status badges, switches, and circular icon buttons.
-6. **Surface restraint:** Use hairline `1px` borders and subtle functional shadows. Limit `backdrop-filter` blur to 1-2 overlay elements (modal backdrop, sticky header) unless a dedicated public showcase explicitly requires it.
+6. **Two calibrated surface presets (`Solid Editorial` vs `Frosted Glossy Glass`):**
+   - **Solid Editorial** (default for ultra-dense forms/tables): hairline `1px` borders, subtle functional shadows, and `backdrop-filter` blur restricted to 1-2 overlay elements (modal backdrop, sticky header).
+   - **Frosted Glossy Glass** (for modern/executive dashboards or when explicitly requested): high-opacity frosted surfaces (`0.76-0.90`), `backdrop-filter: blur(14px-18px) saturate(140%-150%)`, crisp top specular edge (`inset 0 1px 0 rgba(255,255,255,0.9)` light / `0.07` dark), translucent white hairline border, calm 3-corner ambient canvas wash, single-hue glossy accent sheen, and verified WCAG AA contrast `>= 4.5:1`. Write a 1-line reason in `DESIGN.md` (`R-31`).
 7. **Chromium-safe slim scrollbars:** Style data containers (`5px-6px` thumb, no OS arrow buttons) and wrap `scrollbar-width: thin` inside `@supports not selector(::-webkit-scrollbar)` so Chromium does not ignore `::-webkit-scrollbar`.
 8. **Full dark-mode parity (when enabled):** Add an inline anti-flash script in `<head>`, support `login`, dim `disabled` pagination buttons, re-read CSS tokens into ECharts via `MutationObserver`, and sync MapLibre/Leaflet layers and popups.
 9. **Polish details:** Override browser autofill backgrounds, match `::selection` and `caret-color` to brand accent, and wrap animations/smooth-scroll in `prefers-reduced-motion: reduce`.
@@ -45,7 +47,7 @@ Visual system standards calibrated from real civic and data-dense web apps. Focu
 ## Red Flags
 
 - Approximate ratios (`~4.7:1`) without running `contrast-check.py`.
-- All elements set to `rounded-full` or blur applied to sidebar + cards + modals at once.
+- All elements set to `rounded-full`, or muddy AI glassmorphism slop (alpha `< 0.65`, neon/purple glow, 3D orbs, no top specular edge, or unreadable input borders).
 - Missing inline `<head>` theme init when shipping a dark-mode toggle.
 - Hardcoded dark/light text colors inside map popups or chart configs.
 

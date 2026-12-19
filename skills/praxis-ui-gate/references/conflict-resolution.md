@@ -18,6 +18,9 @@ Gunakan tabel ini agar penerapan `antislop` tetap tegas namun tidak kaku saat be
 - **Keputusan:** Light-only terkalibrasi sah bila produk/instansi memang tidak membutuhkan dark mode (misalnya aplikasi perencanaan atau anggaran internal). Namun bila toggle tema dipasang, **seluruh layar** (termasuk halaman login, disabled pagination, chart ECharts, dan popup/layer peta) wajib lulus uji kedua mode.
 
 ## 5. Glassmorphism (`R-10`)
-- **Keputusan:** Default aplikasi kerja padat data adalah **solid/hairline editorial** (maks 1-2 elemen blur seperti modal backdrop atau sticky header). Gaya glass penuh hanya dipakai bila explicitly dipilih untuk dashboard publik bertema khusus dengan kontras teks >= `4.5:1`.
+- **Keputusan:** Kedua preset resmi `praxis-ui-visual` **LULUS `R-10`** selama alasan 1 baris ditulis di `DESIGN.md` (`R-31`):
+  1. **Solid Editorial** (default untuk form/tabel sangat padat): maks 1-2 elemen blur (modal backdrop / sticky header).
+  2. **Frosted Glossy Glass** (untuk dashboard modern/eksekutif atau permintaan user): opasitas tinggi `0.76-0.90`, `backdrop-filter: blur(14px-18px) saturate(140%-150%)`, tepi spekular `inset 0 1px 0`, kanvas ambient lembut, border input jelas, dan kontras teks teruji `>= 4.5:1`.
+- **Tetap `FAIL R-10`:** glassmorphism AI murahan/keruh (`alpha < 0.65`), glow neon/ungu-pelangi, orb 3D dekoratif, atau teks/input sulit dibaca.
 
 *Maintained by VinTheGreat | Dialius (https://github.com/Dialius/)*

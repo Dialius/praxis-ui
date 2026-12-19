@@ -22,6 +22,34 @@
 
 Untuk dashboard publik berkonsep kartu besar terpisah (bila diminta eksplisit), skala boleh naik ke `30px` (kartu luar) dan `22px` (kanvas grafik dalam), tetapi **tetap** bedakan skala antar elemen.
 
+## 2.5. Dua Preset Permukaan Resmi: Solid Editorial vs Frosted Glossy Glass
+
+Pilih satu preset per proyek (catat alasan 1 baris di `DESIGN.md` sesuai `R-31`):
+
+- **Solid Editorial (default untuk form & tabel sangat padat):** permukaan solid (`#FFFFFF` / `#1B1F24`), hairline border `1px`, elevasi ringan, dan `backdrop-filter` hanya di 1-2 overlay (backdrop modal & sticky header).
+- **Frosted Glossy Glass (kaca buram berkilau halus untuk dashboard modern/eksekutif atau bila diminta user):** bukan glassmorphism AI murahan, melainkan permukaan buram beropasitas tinggi dengan tepi spekular tipis di atas kanvas ambient lembut.
+
+Resep **Frosted Glossy Glass** terkalibrasi (seluruh pasangan teks lulus WCAG AA lewat `contrast-check.py`):
+
+| Token / Elemen | Light Mode | Dark Mode |
+|---|---|---|
+| **Kanvas ambient** | `#EEF2F7` + 3 radial wash lembut (brand `11-13%`, sky `10%`, aksen hangat `6%`) | `#0B0E14` + 3 radial wash lembut (brand `15-18%`, sky `11-12%`, aksen hangat `6%`) |
+| **Kartu kaca** | `rgba(255, 255, 255, 0.82)` | `rgba(24, 28, 38, 0.76)` |
+| **Sub-permukaan dalam** | `rgba(241, 245, 249, 0.78)` | `rgba(33, 38, 52, 0.72)` |
+| **Sidebar kaca** | `rgba(255, 255, 255, 0.78)` | `rgba(20, 24, 34, 0.80)` |
+| **Popover / Dropdown** | `rgba(255, 255, 255, 0.90)` | `rgba(22, 26, 36, 0.90)` |
+| **Border kaca** | `rgba(255, 255, 255, 0.82)` | `rgba(255, 255, 255, 0.11)` |
+| **Tepi spekular atas** | `inset 0 1px 0 rgba(255, 255, 255, 0.9)` | `inset 0 1px 0 rgba(255, 255, 255, 0.07)` |
+| **Blur & saturasi** | Kartu/pill: `blur(14px) saturate(140%)`; Sidebar/popover: `blur(18px) saturate(150%)` | Sama |
+| **Teks utama / sekunder** | `#111827` (`15.78:1 PASS`) / `#5B6472` (`5.32:1 PASS`) | `#F4F4F5` (`15.97:1 PASS`) / `#9CA3AF` (`6.91:1 PASS`) |
+| **Input teks** | `rgba(255, 255, 255, 0.72)`, border `rgba(15, 23, 42, 0.16)` | `rgba(255, 255, 255, 0.05)`, border `rgba(255, 255, 255, 0.12)` |
+| **Kilau aksen (kartu sorotan)** | `radial-gradient(85% 75% at 12% 10%, rgba(255, 255, 255, 0.18) 0%, transparent 55%)` di atas `linear-gradient(135deg, var(--accent), oklch(from var(--accent) clamp(0.18, calc(l - 0.05), 1) c h))` | Sama |
+
+**Garis tegas vs AI glassmorphism slop (wajib ditolak):**
+- Dilarang kaca buram tipis/keruh (opasitas `< 0.65`) yang membuat teks di belakang bocor.
+- Dilarang glow neon/ungu-biru massal atau orb 3D dekoratif.
+- Dilarang melupakan token kaca versi `.dark` atau membiarkan border input menghilang.
+
 ## 3. Scrollbar Ramping (Chromium & Firefox Aman)
 - Halaman utama/sidebar boleh menyembunyikan scrollbar (`scrollbar-width: none`) jika tidak membingungkan pengguna.
 - Wadah data (`.tabel-wrap`, `.pilih-daftar`, `.dropdown-cari`, `.lini-gulir`) memakai bilah tipis `5px` tanpa tombol panah OS (`::-webkit-scrollbar-button { display: none }`).
