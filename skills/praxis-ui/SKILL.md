@@ -11,7 +11,15 @@ Single-mention adaptive router for the **Praxis UI** modular skill suite. Call `
 
 1. **Mode A (Redesign, Logic-Locked):** Visual, color, layout, table, or form redesign on an existing app. Lock backend, routes, helper math, form `name`/`action`, and official print layouts.
 2. **Mode B (Build / Full Flow + UI):** New module/app or explicit workflow, RBAC, navigation, or state-machine changes.
-3. **Mode After (Audit Only):** Numbered findings report (`HIGH` / `MEDIUM` / `LOW`) with no edits until user approves items.
+3. **Mode C (Cross-Framework Rewrite / Migration):** Rewrite or port an app across stacks (for example Laravel Blade to React+TS, Vue to Next.js, Nuxt, SvelteKit, Angular, or Vanilla) with 100% route, payload, role, and feature parity.
+4. **Mode After (Audit Only):** Numbered findings report (`HIGH` / `MEDIUM` / `LOW`) with no edits until user approves items.
+
+## Step 1.5: Execution Topology (Single-Agent vs Multi-Agent)
+
+- **Single-Agent (default):** 1-3 pages, targeted fixes, audits, or comment cleanup. Run steps sequentially in one context.
+- **Multi-Agent:** `>= 4` independent pages/modules, full-app redesign, Mode C rewrite, or when user asks for a team. Enforce 3 phases: **Phase 1 Lead** (locks tokens, shell, shared components, contracts), **Phase 2 Parallel Workers** (exclusive file ownership per module), **Phase 3 Independent Judge** (full `praxis-ui-gate`, parity, `R-35`).
+
+See [orchestration-modes.md](./references/orchestration-modes.md) for handoff rules and boundaries.
 
 ## Step 2: Load Only Needed Sub-Skills (Progressive Disclosure)
 
@@ -20,6 +28,7 @@ Single-mention adaptive router for the **Praxis UI** modular skill suite. Call `
 | Colors, tokens, typography, dark mode (Mode A) | `praxis-ui-visual`, `praxis-ui-code`, `praxis-ui-gate` |
 | Dense page, tables, sort, dropdowns, modals (Mode A) | `praxis-ui-visual`, `praxis-ui-components`, `praxis-ui-code`, `praxis-ui-gate` |
 | New module/app with multi-role workflow (Mode B) | `praxis-ui-visual`, `praxis-ui-components`, `praxis-ui-flow`, `praxis-ui-code`, `praxis-ui-gate` |
+| Cross-framework rewrite / migration (Mode C) | `praxis-ui-visual`, `praxis-ui-components`, `praxis-ui-flow`, `praxis-ui-code`, `praxis-ui-gate` |
 | Audit existing UI (Mode After) | `praxis-ui-visual`, `praxis-ui-components`, `praxis-ui-flow`, `praxis-ui-gate` |
 | Review/fix flows, roles, states, print locks | `praxis-ui-flow`, `praxis-ui-gate` |
 | Clean UI code comments or refactor helpers | `praxis-ui-code` (optional `praxis-ui-gate` for comment check) |
@@ -39,6 +48,7 @@ Use sub-skill names only (for example: `REQUIRED SUB-SKILL: praxis-ui-visual`). 
 
 - Distilled universal DNA vs opt-in brand recipes: [design-dna-summary.md](./references/design-dna-summary.md)
 - Locked user requirements & micro-detail checklist: [user-mentions.md](./references/user-mentions.md)
+- Single-Agent vs Multi-Agent orchestration protocol: [orchestration-modes.md](./references/orchestration-modes.md)
 
 ## Red Flags
 

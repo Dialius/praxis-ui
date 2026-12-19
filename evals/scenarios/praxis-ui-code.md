@@ -26,3 +26,15 @@
 
 ## Catatan REFACTOR
 - Tidak ada celah baru. Watermark `VinTheGreat | Dialius (https://github.com/Dialius/)` sudah terpasang.
+
+---
+
+## Pembaruan Evaluasi v1.2.0 (Auto-Deteksi Stack & Migrasi Lintas Framework)
+
+### Kasus 4: Translasi Pola Laravel Blade ke React + Vite + TS + Tailwind v4 (Mode C)
+- **Konteks:** Rewrite 12 halaman dari Blade + Alpine ke React + TS + Tailwind v4 dengan backend tetap.
+- **Status GREEN: PASS.** Mendeteksi `composer.json`/`.blade.php` (sumber) dan `vite.config.*`/`react`/`tsconfig.json`/`@import "tailwindcss"` (target), mempertahankan kontrak payload `snake_case`, mendokumentasikan integrasi server-side (`@csrf`, ekspor Excel, DomPDF F4), menerjemahkan dropdown ke `createPortal(..., document.body)`, modal ke `if (!open) return null` + `key`, URL sync ke `useSearchParams`, melarang impor `mock.json` langsung di `pages/`, dan mewajibkan `import type`.
+
+### Kasus 5: Adaptasi Nuxt 3 SSR-Safe (Mode A)
+- **Konteks:** Redesign halaman tabel & filter Nuxt 3 tanpa mengubah API.
+- **Status GREEN: PASS.** Mendeteksi `nuxt.config.*` + `nuxt`, menambahkan guard SSR (`<ClientOnly>` untuk map/chart/portal), menerjemahkan dropdown ke `<Teleport to="body">`, modal ke `v-if="open"` + `:key`, URL sync filter/sort ke `useRoute` + `useRouter`, dark mode dengan pre-paint script + watcher reaktif, serta helper utilitas bersama untuk `'-'`, tanggal lokal, dan CSV BOM `;`.

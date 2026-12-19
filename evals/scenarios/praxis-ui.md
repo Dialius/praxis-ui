@@ -26,3 +26,15 @@
 
 ## Catatan REFACTOR
 - Tidak ada celah baru. Watermark `VinTheGreat | Dialius (https://github.com/Dialius/)` sudah terpasang.
+
+---
+
+## Pembaruan Evaluasi v1.2.0 (Single-Agent vs Multi-Agent & Mode C)
+
+### Kasus 4: Rewrite Laravel Blade 12 Halaman ke React + TS + Tailwind v4 (Mode C + Multi-Agent)
+- **Konteks:** User menulis *"Rewrite aplikasi Laravel Blade 12 halaman ini ke React + TypeScript + Tailwind v4 pakai tim multi-agent dengan `praxis-ui`."*
+- **Status GREEN: PASS.** Memilih **Mode C (Cross-Framework Rewrite / Migration)** dan topologi **Multi-Agent** 3 fase: Fase 1 **Lead** (inventarisasi read-only sumber, kunci token/shell/komponen/kontrak, dan pembagian path eksklusif), Fase 2 **Parallel Workers** (edit hanya slice `src/modules/<fitur>/`, dilarang menyentuh file bersama), Fase 3 **Independent Judge** (audit paritas Mode C, `praxis-ui-gate`, 6 jebakan dark mode, `R-35`, dan ringkasan before/after). Memuat 5 sub-skill di Lead/router dan subset minimal di worker.
+
+### Kasus 5: Redesign Tabel & Filter Proyek Nuxt 3 (Mode A + Single-Agent)
+- **Konteks:** User menulis *"Redesign halaman tabel & filter proyek Nuxt 3 ini pakai `praxis-ui` (single agent, jangan ubah API)."*
+- **Status GREEN: PASS.** Memilih **Mode A (Logic-Locked)** dan topologi **Single-Agent** 5 langkah berurutan, menerapkan progressive disclosure (memuat `-visual`, `-components`, `-code`, `-gate` tanpa memuat `-flow`), menjaga API/backend terkunci, dan menutup dengan `praxis-ui-gate` + `R-35`.
