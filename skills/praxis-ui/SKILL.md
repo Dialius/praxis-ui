@@ -1,6 +1,6 @@
 ---
 name: praxis-ui
-description: Use when building, redesigning, reviewing, or auditing web app UI, UX, workflows, tables, filters, dark mode, or frontend code to route automatically to the right Praxis UI sub-skills
+description: Use when building, redesigning, rewriting, migrating, reviewing, or auditing web app UI, UX, workflows, tables, filters, dark mode, glossy/glass dashboards, or frontend code; also triggers on references/mockups/screenshots, "redesign dari referensi", "rewrite ke React/Vue/Next/Nuxt", "rapikan UI/UX", "alur web", "anti slop", "gaya mas aceng", or "aceng" to route automatically to the right Praxis UI sub-skills
 ---
 
 # praxis-ui
@@ -13,6 +13,8 @@ Single-mention adaptive router for the **Praxis UI** modular skill suite. Call `
 2. **Mode B (Build / Full Flow + UI):** New module/app or explicit workflow, RBAC, navigation, or state-machine changes.
 3. **Mode C (Cross-Framework Rewrite / Migration):** Rewrite or port an app across stacks (for example Laravel Blade to React+TS, Vue to Next.js, Nuxt, SvelteKit, Angular, or Vanilla) with 100% route, payload, role, and feature parity.
 4. **Mode After (Audit Only):** Numbered findings report (`HIGH` / `MEDIUM` / `LOW`) with no edits until user approves items.
+
+**Reference-Guided Overlay (works with Mode A, B, or C):** When the user supplies references (screenshots, mockups, live URLs, local repos, or design docs), follow [reference-guided-workflow.md](./references/reference-guided-workflow.md): extract visual/UX DNA, calibrate contrast, filter out reference defects/AI slop, and never drop target native features.
 
 ## Step 1.5: Execution Topology (Single-Agent vs Multi-Agent)
 
@@ -29,6 +31,7 @@ See [orchestration-modes.md](./references/orchestration-modes.md) for handoff ru
 | Dense page, tables, sort, dropdowns, modals (Mode A) | `praxis-ui-visual`, `praxis-ui-components`, `praxis-ui-code`, `praxis-ui-gate` |
 | New module/app with multi-role workflow (Mode B) | `praxis-ui-visual`, `praxis-ui-components`, `praxis-ui-flow`, `praxis-ui-code`, `praxis-ui-gate` |
 | Cross-framework rewrite / migration (Mode C) | `praxis-ui-visual`, `praxis-ui-components`, `praxis-ui-flow`, `praxis-ui-code`, `praxis-ui-gate` |
+| Build / redesign / rewrite from reference (image, URL, repo) | Load mode sub-skills + read `./references/reference-guided-workflow.md` |
 | Audit existing UI (Mode After) | `praxis-ui-visual`, `praxis-ui-components`, `praxis-ui-flow`, `praxis-ui-gate` |
 | Review/fix flows, roles, states, print locks | `praxis-ui-flow`, `praxis-ui-gate` |
 | Clean UI code comments or refactor helpers | `praxis-ui-code` (optional `praxis-ui-gate` for comment check) |
@@ -49,6 +52,7 @@ Use sub-skill names only (for example: `REQUIRED SUB-SKILL: praxis-ui-visual`). 
 - Distilled universal DNA vs opt-in brand recipes: [design-dna-summary.md](./references/design-dna-summary.md)
 - Locked user requirements & micro-detail checklist: [user-mentions.md](./references/user-mentions.md)
 - Single-Agent vs Multi-Agent orchestration protocol: [orchestration-modes.md](./references/orchestration-modes.md)
+- Build/redesign/rewrite from user-provided references: [reference-guided-workflow.md](./references/reference-guided-workflow.md)
 
 ## Red Flags
 

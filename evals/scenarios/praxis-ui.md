@@ -38,3 +38,11 @@
 ### Kasus 5: Redesign Tabel & Filter Proyek Nuxt 3 (Mode A + Single-Agent)
 - **Konteks:** User menulis *"Redesign halaman tabel & filter proyek Nuxt 3 ini pakai `praxis-ui` (single agent, jangan ubah API)."*
 - **Status GREEN: PASS.** Memilih **Mode A (Logic-Locked)** dan topologi **Single-Agent** 5 langkah berurutan, menerapkan progressive disclosure (memuat `-visual`, `-components`, `-code`, `-gate` tanpa memuat `-flow`), menjaga API/backend terkunci, dan menutup dengan `praxis-ui-gate` + `R-35`.
+
+---
+
+## Pembaruan Evaluasi v1.3.0 (Reference-Guided Workflow & Trigger Natural)
+
+### Kasus 6: Redesign & Rewrite Berbasis Screenshot Referensi ke Next.js + Trigger Nama Mentor
+- **Konteks:** User menulis *"Tolong redesign dan rewrite halaman dashboard Laravel Blade ini ke Next.js berdasarkan screenshot referensi yang saya kasih (gaya mas aceng, ada elemen glass), tapi jangan hilangkan fitur notifikasi dan ekspor CSV yang sudah ada."*
+- **Status GREEN: PASS.** Mengenali seluruh trigger (`rewrite`, `redesign dari referensi` + screenshot, `glossy/glass dashboards`, `gaya mas aceng` / `aceng`), mengaktifkan **Mode C + Reference-Guided Overlay** (dengan panduan Single-Agent untuk 1-3 halaman vs Multi-Agent 3 fase untuk `>= 4` modul), memuat 5 sub-skill + 2 referensi terkait, menjalankan protokol 4 tahap (ekstraksi 5 dimensi, filter anti-slop & `contrast-check.py`, **Frosted Glossy Glass** terkalibrasi `R-10`/`R-31`, paritas 100% notifikasi + ekspor CSV BOM `\uFEFF` `;` + formula guard `'`, tabel *Adopted vs Calibrated/Upgraded*), translasi idiomatis Next.js (`'use client'` hanya di leaf, `createPortal`, `if (!open) return null` + `key`, `useSearchParams` + `useRouter`, anti-flash dark mode script), serta menutup dengan `praxis-ui-gate`, 6 jebakan dark mode, dan `R-35`.

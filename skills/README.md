@@ -6,7 +6,7 @@ Folder ini berisi 6 skill siap pakai dalam struktur **flat namespace** (kompatib
 
 ## Daftar 6 Skill (Dual-Invocation)
 
-1. **`praxis-ui/`** (Sekali mention adaptif): membaca konteks tugas, memilih Mode A / B / C / Audit After serta topologi **Single-Agent vs Multi-Agent**, lalu memuat hanya sub-skill yang relevan.
+1. **`praxis-ui/`** (Sekali mention adaptif): membaca konteks tugas & trigger natural, memilih Mode A / B / C / Audit After, **Reference-Guided Overlay** (screenshot, URL, repo, dokumen desain), serta topologi **Single-Agent vs Multi-Agent**, lalu memuat hanya sub-skill yang relevan.
 2. **`praxis-ui-visual/`**: kalibrasi warna WCAG AA, tipografi offline, `tabular-nums`, hirarki radius, 2 preset permukaan resmi (**Solid Editorial** & **Frosted Glossy Glass**), scrollbar `5px` aman Chromium, dan paritas mode gelap.
 3. **`praxis-ui-components/`**: shell adaptif, sidebar ergonomis, breadcrumb, auto-search menu (`>= 10`) & dropdown buka ke bawah (`>= 6`), KPI `.pita-metrik`, tabel padat, fitur Sort standar, form/modal/konfirmasi, dan micro-details.
 4. **`praxis-ui-flow/`**: Mode A Logic-Locked, paritas Mode C rewrite, proteksi cetak F4/A4 landscape, adaptive multi-role shell, progressive feature gating, state machine `draft -> submitted -> verified -> published`, anti silent fallback, dan protokol click-through `R-35`.
@@ -17,6 +17,7 @@ Folder ini berisi 6 skill siap pakai dalam struktur **flat namespace** (kompatib
 
 - **Sekali mention:** *"Redesign halaman tabel usulan ini pakai `praxis-ui`, jangan ubah backend."*
 - **Rewrite lintas framework + Multi-Agent:** *"Rewrite aplikasi Laravel Blade ini ke React + TypeScript pakai tim multi-agent dengan `praxis-ui`."*
+- **Berbasis referensi (screenshot/URL/repo):** *"Redesign atau rewrite halaman ini berdasarkan screenshot referensi pakai `praxis-ui`, pertahankan seluruh fitur asli."*
 - **Spesifik satu aspek:** *"Cek kontras dan rapikan token dark mode pakai `praxis-ui-visual`."* atau *"Audit halaman ini pakai `praxis-ui-gate`."*
 
 ## Instalasi
